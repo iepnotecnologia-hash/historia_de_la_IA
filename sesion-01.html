@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S01 · Máquinas que piensan — Historia de la IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0d0f14; --bg2:#13161e; --bg3:#1a1e29;
+    --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.13);
+    --text:#e8e6df; --muted:#7a7870;
+    --accent:#c8a96e; --u1:#a08060; --u1b:rgba(160,128,96,0.10);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+  /* ── SIDEBAR ── */
+  #sidebar{
+    position:fixed;left:0;top:0;width:268px;height:100vh;
+    background:var(--bg2);border-right:1px solid var(--border);
+    display:flex;flex-direction:column;z-index:200;overflow-y:auto;
+  }
+  #sidebar::-webkit-scrollbar{width:3px;}
+  #sidebar::-webkit-scrollbar-thumb{background:var(--border2);}
+  .sb-logo{padding:22px 20px 16px;border-bottom:1px solid var(--border);}
+  .sb-logo a{text-decoration:none;}
+  .sb-logo h1{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--accent);line-height:1.4;}
+  .sb-logo p{font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:.07em;text-transform:uppercase;}
+  .sb-back{display:flex;align-items:center;gap:8px;padding:14px 20px;font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border);transition:color .15s;}
+  .sb-back:hover{color:var(--accent);}
+  .sb-section{padding:16px 20px 8px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+  .sb-link{display:block;padding:7px 20px;font-size:12px;color:var(--muted);text-decoration:none;transition:all .15s;border-left:2px solid transparent;}
+  .sb-link:hover{color:var(--text);background:rgba(255,255,255,0.025);}
+  .sb-link.active{color:var(--accent);border-left-color:var(--accent);background:var(--u1b);}
+  .sb-divider{height:1px;background:var(--border);margin:8px 0;}
+  .sb-resources{padding:8px 0;}
+  .sb-res-link{display:flex;align-items:center;gap:8px;padding:7px 20px;font-size:11px;color:var(--muted);text-decoration:none;transition:color .15s;}
+  .sb-res-link:hover{color:var(--accent);}
+  .sb-res-link::before{content:'↗';font-size:10px;color:var(--u1);flex-shrink:0;}
+
+  /* ── MAIN ── */
+  #main{margin-left:268px;}
+
+  /* ── SESSION HERO ── */
+  .s-hero{
+    padding:60px 72px 52px;
+    border-bottom:1px solid var(--border);
+    position:relative;overflow:hidden;
+  }
+  .s-hero::before{
+    content:'';position:absolute;top:-100px;right:-80px;
+    width:460px;height:460px;
+    background:radial-gradient(circle,rgba(160,128,96,.07) 0%,transparent 68%);
+    pointer-events:none;
+  }
+  .s-eyebrow{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--u1);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .s-eyebrow::before{content:'';width:20px;height:1px;background:var(--u1);}
+  .s-hero h2{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,42px);font-weight:700;line-height:1.18;max-width:640px;margin-bottom:16px;}
+  .s-hero h2 em{font-style:italic;color:var(--accent);}
+  .s-lead{font-size:15px;color:var(--muted);max-width:580px;line-height:1.75;margin-bottom:32px;}
+  .s-meta{display:flex;gap:24px;flex-wrap:wrap;}
+  .s-meta-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);}
+  .s-meta-dot{width:6px;height:6px;border-radius:50%;background:var(--u1);}
+
+  /* ── CONTENT ── */
+  .content{max-width:820px;margin:0 auto;padding:56px 72px;}
+
+  /* Section title */
+  .sec-title{
+    font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--u1);margin-bottom:20px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .sec-title::after{content:'';flex:1;height:1px;background:var(--border2);}
+
+  /* Body text */
+  .prose{font-size:15px;line-height:1.8;color:#c0bdb6;margin-bottom:20px;}
+  .prose strong{color:var(--text);font-weight:500;}
+
+  /* Pull quote */
+  .pull-quote{
+    border-left:3px solid var(--u1);
+    padding:16px 24px;margin:32px 0;
+    background:rgba(160,128,96,.06);border-radius:0 6px 6px 0;
+  }
+  .pull-quote p{font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:var(--text);line-height:1.6;}
+  .pull-quote cite{font-size:12px;color:var(--muted);margin-top:8px;display:block;}
+
+  /* Timeline */
+  .timeline{position:relative;padding-left:24px;margin:32px 0;}
+  .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border2);}
+  .tl-item{position:relative;padding:0 0 32px 28px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-dot{
+    position:absolute;left:-7px;top:4px;
+    width:15px;height:15px;border-radius:50%;
+    background:var(--bg2);border:2px solid var(--u1);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .tl-dot::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--u1);}
+  .tl-year{font-family:'DM Mono',monospace;font-size:11px;color:var(--u1);margin-bottom:5px;}
+  .tl-video{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:10px;margin-right:10px;
+    padding:6px 13px;border-radius:20px;
+    background:rgba(160,128,96,.08);border:1px solid rgba(160,128,96,.25);
+    font-size:12px;color:var(--u1);text-decoration:none;
+    transition:background .15s,border-color .15s;
+  }
+  .tl-video:hover{background:rgba(160,128,96,.16);border-color:rgba(160,128,96,.5);}
+  .tl-video-icon{font-size:10px;}
+  .tl-video-lang{color:var(--muted);font-size:11px;}
+  .tl-title{font-size:15px;font-weight:500;color:var(--text);margin-bottom:6px;}
+  .tl-desc{font-size:13px;color:var(--muted);line-height:1.65;}
+
+  /* Concept cards */
+  .concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0;}
+  .concept-card{
+    background:var(--bg3);border:1px solid var(--border);
+    border-radius:8px;padding:20px 22px;
+  }
+  .concept-card h4{font-size:13px;font-weight:500;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+  .concept-card h4 span{font-size:16px;}
+  .concept-card p{font-size:13px;color:var(--muted);line-height:1.65;}
+
+  /* Highlight box */
+  .highlight{
+    background:rgba(160,128,96,.07);
+    border:1px solid rgba(160,128,96,.2);
+    border-radius:8px;padding:20px 24px;margin:28px 0;
+  }
+  .highlight h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--u1);margin-bottom:10px;}
+  .highlight p{font-size:14px;color:#b0ad a6;line-height:1.7;}
+  .highlight ul{list-style:none;display:flex;flex-direction:column;gap:7px;}
+  .highlight li{font-size:13px;color:#b0ada6;padding-left:16px;position:relative;line-height:1.55;}
+  .highlight li::before{content:'→';position:absolute;left:0;color:var(--u1);font-size:11px;}
+
+  /* ── INTERACTIVE ZONE ── */
+  .interactive-zone{
+    background:var(--bg2);border:1px solid var(--border2);
+    border-radius:12px;padding:36px 40px;margin:48px 0;
+  }
+  .iz-eyebrow{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .iz-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--text);margin-bottom:8px;}
+  .iz-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:28px;max-width:560px;}
+
+  /* Turing simulator */
+  .turing-arena{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin-bottom:20px;}
+  .t-panel{background:var(--bg3);padding:20px;}
+  .t-panel:first-child{border-right:1px solid var(--border2);}
+  .t-panel-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .t-identity{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;border:1px solid var(--border2);}
+  .t-messages{min-height:200px;max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+  .t-messages::-webkit-scrollbar{width:3px;}
+  .t-messages::-webkit-scrollbar-thumb{background:var(--border2);}
+  .t-msg{padding:9px 13px;border-radius:6px;font-size:13px;line-height:1.5;}
+  .t-msg.question{background:rgba(200,169,110,.08);border:1px solid rgba(200,169,110,.15);color:#d0c8a8;align-self:flex-start;max-width:90%;}
+  .t-msg.answer{background:rgba(255,255,255,.04);border:1px solid var(--border);color:#a8a49e;align-self:flex-end;max-width:95%;}
+  .t-msg.thinking{color:var(--muted);font-style:italic;font-size:12px;align-self:center;}
+
+  .turing-controls{display:flex;flex-direction:column;gap:12px;margin-bottom:24px;}
+  .turing-input-row{display:flex;gap:10px;}
+  .turing-input{
+    flex:1;background:var(--bg3);border:1px solid var(--border2);
+    border-radius:6px;padding:11px 14px;
+    font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;
+    transition:border-color .15s;
+  }
+  .turing-input:focus{border-color:var(--accent);}
+  .btn-primary{
+    background:var(--accent);color:var(--bg);border:none;
+    border-radius:6px;padding:11px 20px;
+    font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+    cursor:pointer;transition:opacity .15s;white-space:nowrap;
+  }
+  .btn-primary:hover{opacity:.85;}
+  .btn-secondary{
+    background:transparent;color:var(--muted);
+    border:1px solid var(--border2);border-radius:6px;
+    padding:9px 16px;font-family:'DM Sans',sans-serif;font-size:12px;
+    cursor:pointer;transition:all .15s;
+  }
+  .btn-secondary:hover{color:var(--text);border-color:var(--border2);}
+
+  .quick-questions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px;}
+  .qq-btn{
+    background:var(--bg3);border:1px solid var(--border);
+    border-radius:20px;padding:6px 13px;font-size:11px;color:var(--muted);
+    cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif;
+  }
+  .qq-btn:hover{color:var(--accent);border-color:rgba(160,128,96,.4);}
+
+  /* Verdict */
+  .verdict-zone{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+  .verdict-btn{
+    padding:14px;border-radius:8px;border:1px solid var(--border2);
+    background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;
+    font-size:13px;cursor:pointer;transition:all .2s;text-align:center;
+  }
+  .verdict-btn:hover{border-color:var(--u1);color:var(--u1);background:var(--u1b);}
+  .verdict-btn.chosen-right{border-color:#5a8a6a;color:#5a8a6a;background:rgba(90,138,106,.1);}
+  .verdict-btn.chosen-wrong{border-color:#8a6060;color:#8a6060;background:rgba(138,96,96,.1);}
+  .verdict-result{
+    padding:14px 18px;border-radius:8px;font-size:13px;line-height:1.6;
+    background:var(--bg3);border:1px solid var(--border);color:#b0ada6;
+    display:none;
+  }
+  .verdict-result.show{display:block;}
+  .round-info{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 0;margin-bottom:16px;
+  }
+  .round-score{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);}
+  .round-label{font-size:12px;color:var(--muted);}
+
+  /* Progress bar */
+  .prog-bar-wrap{height:3px;background:var(--border2);border-radius:2px;margin-bottom:24px;}
+  .prog-bar{height:100%;background:var(--u1);border-radius:2px;transition:width .4s;}
+
+  /* Resources */
+  .resources-section{margin-top:56px;padding-top:32px;border-top:1px solid var(--border);}
+  .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}
+  .res-card{
+    display:flex;flex-direction:column;gap:6px;
+    background:var(--bg3);border:1px solid var(--border);
+    border-radius:8px;padding:16px 18px;
+    text-decoration:none;transition:border-color .15s,background .15s;
+  }
+  .res-card:hover{border-color:rgba(160,128,96,.4);background:rgba(160,128,96,.05);}
+  .res-type{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--u1);}
+  .res-title{font-size:13px;font-weight:500;color:var(--text);line-height:1.4;}
+  .res-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+  .res-arrow{font-size:11px;color:var(--u1);margin-top:4px;}
+
+  /* Nav bottom */
+  .session-nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:32px 72px;border-top:1px solid var(--border);margin-top:0;
+  }
+  .snav-btn{
+    display:flex;align-items:center;gap:8px;padding:12px 20px;
+    background:transparent;border:1px solid var(--border2);border-radius:8px;
+    color:var(--muted);font-family:'DM Sans',sans-serif;font-size:13px;
+    text-decoration:none;cursor:pointer;transition:all .15s;
+  }
+  .snav-btn:hover{border-color:var(--u1);color:var(--u1);}
+  .snav-btn.primary{background:var(--u1);border-color:var(--u1);color:var(--bg);font-weight:500;}
+  .snav-btn.primary:hover{opacity:.9;}
+
+  @media(max-width:860px){
+    #sidebar{display:none;}
+    #main{margin-left:0;}
+    .content,.s-hero,.session-nav{padding-left:24px;padding-right:24px;}
+    .concept-grid,.turing-arena,.verdict-zone,.res-grid{grid-template-columns:1fr;}
+    .t-panel:first-child{border-right:none;border-bottom:1px solid var(--border2);}
+  }
+  ::-webkit-scrollbar{width:4px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<nav id="sidebar">
+  <div class="sb-logo">
+    <a href="index.html">
+      <h1>Historia de la IA</h1>
+      <p>Bachillerato · Unidad 1</p>
+    </a>
+  </div>
+  <a class="sb-back" href="index.html">← Volver al índice</a>
+
+  <div class="sb-section">Esta sesión</div>
+  <a class="sb-link active" href="#intro">Introducción</a>
+  <a class="sb-link" href="#historia">Historia</a>
+  <a class="sb-link" href="#automatas">Los autómatas reales</a>
+  <a class="sb-link" href="#pregunta">La gran pregunta</a>
+  <a class="sb-link" href="#actividad">Actividad interactiva</a>
+  <a class="sb-link" href="#tarea">Tarea · El plano del autómata</a>
+  <a class="sb-link" href="#recursos">Para profundizar</a>
+
+  <div class="sb-divider"></div>
+  <div class="sb-section">Recursos externos</div>
+  <div class="sb-resources">
+    <a class="sb-res-link" href="https://es.wikipedia.org/wiki/Talos_(mitolog%C3%ADa)" target="_blank">Talos — Wikipedia</a>
+    <a class="sb-res-link" href="https://es.wikipedia.org/wiki/El_turco_mec%C3%A1nico" target="_blank">El Turco Mecánico</a>
+    <a class="sb-res-link" href="https://www.bbc.com/mundo/noticias/2012/06/120622_automata_vaucanson_pato_digestor_jgc" target="_blank">El pato de Vaucanson — BBC</a>
+    <a class="sb-res-link" href="https://plato.stanford.edu/entries/turing-test/" target="_blank">Test de Turing — Stanford</a>
+  </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main id="main">
+
+  <!-- HERO -->
+  <header class="s-hero" id="intro">
+    <p class="s-eyebrow">Unidad 1 · Sesión 1 de 3</p>
+    <h2>Máquinas que <em>"piensan"</em>:<br>de la mitología al Renacimiento</h2>
+    <p class="s-lead">
+      Antes de los ordenadores, antes de la electricidad, incluso antes de la imprenta, los seres humanos ya soñaban con crear vida artificial. Este sueño tiene más de 2.700 años de historia y nos dice algo profundo sobre qué significa ser humano.
+    </p>
+    <div class="s-meta">
+      <div class="s-meta-item"><div class="s-meta-dot"></div>Duración: ~50 minutos</div>
+      <div class="s-meta-item"><div class="s-meta-dot"></div>Sin conocimientos previos</div>
+      <div class="s-meta-item"><div class="s-meta-dot"></div>Debate + actividad interactiva</div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ── HISTORIA ── -->
+    <section id="historia">
+      <div class="sec-title">El sueño más antiguo</div>
+
+      <p class="prose">
+        ¿Cuándo nació la idea de crear inteligencia artificial? La respuesta sorprende: mucho antes de que existieran los ordenadores, los transistores o incluso la electricidad. El deseo humano de construir máquinas que imiten la mente o el cuerpo es tan antiguo como la civilización misma.
+      </p>
+
+      <p class="prose">
+        En la antigua Grecia, los dioses de la mitología ya construían criaturas artificiales. <strong>Hefesto</strong>, el dios herrero del Olimpo, fabricó según Homero una serie de "doncellas de oro" que le asistían en su taller: tenían voz, inteligencia y fuerza. En otro mito, construyó <strong>Talos</strong>, un gigante de bronce encargado de proteger la isla de Creta, que recorría sus costas tres veces al día lanzando rocas contra los barcos invasores. No era un dios ni un hombre: era una máquina con una función asignada.
+      </p>
+
+      <div class="pull-quote">
+        <p>"Hizo doncellas que parecían vivas, de oro, semejantes a jóvenes de verdad; que tenían inteligencia, y habla, y fuerza."</p>
+        <cite>— Homero, La Ilíada (siglo VIII a.C.) — sobre las creaciones de Hefesto</cite>
+      </div>
+
+      <p class="prose">
+        Pero estos eran mitos. ¿Cuándo pasó la humanidad de <strong>imaginar</strong> autómatas a intentar <strong>construirlos</strong> de verdad?
+      </p>
+    </section>
+
+    <!-- ── AUTÓMATAS ── -->
+    <section id="automatas" style="margin-top:48px;">
+      <div class="sec-title">Los autómatas reales</div>
+
+      <p class="prose">
+        La historia de los autómatas mecánicos reales es sorprendentemente larga y sofisticada. Los ingenieros de distintas épocas competían por crear máquinas que imitaran con más perfección los movimientos y comportamientos de los seres vivos.
+      </p>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">~350 a.C.</div>
+          <div class="tl-title">Arquitas de Tarento — La paloma mecánica</div>
+          <div class="tl-desc">El matemático y filósofo griego Arquitas construyó, según los textos de la época, una paloma de madera capaz de volar impulsada por vapor o aire comprimido. Si la descripción es cierta, sería el primer autómata programable de la historia, capaz de seguir una trayectoria predefinida.</div>
+          <a class="tl-video" href="https://www.youtube.com/watch?v=WJUNJxh2aeQ" target="_blank">
+            <span class="tl-video-icon">▶</span>
+            <span>Arquitas y el primer artilugio volador a vapor <span class="tl-video-lang">· español · ~3 min</span></span>
+          </a>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">~60 d.C.</div>
+          <div class="tl-title">Herón de Alejandría — El teatro automático</div>
+          <div class="tl-desc">El ingeniero griego Herón diseñó un teatro mecánico en el que las figuras se movían solas siguiendo una serie de instrucciones grabadas en un cilindro con cuerdas y contrapesos. Una máquina que ejecutaba un "programa" fijo: la idea más cercana al concepto de algoritmo antes del siglo XIX.</div>
+          <a class="tl-video" href="https://www.youtube.com/watch?v=JFrFi_Pq7vU" target="_blank">
+            <span class="tl-video-icon">▶</span>
+            <span>Reconstrucción a escala real del autómata de Herón <span class="tl-video-lang">· sin narración · ~3 min</span></span>
+          </a>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">~1495</div>
+          <div class="tl-title">Leonardo da Vinci — El caballero mecánico</div>
+          <div class="tl-desc">Entre los cuadernos de Leonardo, redescubiertos en 1950, se encontraron los diseños de un caballero articulado capaz de sentarse, mover los brazos, girar la cabeza y abrir la mandíbula. Funcionaba mediante poleas, cables y engranajes. Experimentos modernos han demostrado que el diseño es funcional.</div>
+          <a class="tl-video" href="https://www.youtube.com/watch?v=3N__tvmZrzs" target="_blank">
+            <span class="tl-video-icon">▶</span>
+            <span>Reconstrucción del robot de Leonardo — BBC Documentary <span class="tl-video-lang">· inglés · ~10 min</span></span>
+          </a>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">1739</div>
+          <div class="tl-title">Jacques de Vaucanson — El pato digestor</div>
+          <div class="tl-desc">El ingeniero francés presentó en París un pato de cobre dorado con más de 400 piezas móviles en cada ala. El pato picoteaba grano, lo "digería" y excretaba una sustancia verde. La ilusión era perfecta, aunque en realidad el grano y el residuo venían de compartimentos separados. El público quedó fascinado y escandalizado a partes iguales.</div>
+          <a class="tl-video" href="https://www.youtube.com/watch?v=a-MBIL6Nzlk" target="_blank">
+            <span class="tl-video-icon">▶</span>
+            <span>El Pato de Vaucanson — reconstrucción animada <span class="tl-video-lang">· portugués con imágenes · ~1 min</span></span>
+          </a>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">1770</div>
+          <div class="tl-title">Wolfgang von Kempelen — El Turco Ajedrecista</div>
+          <div class="tl-desc">Fue el gran engaño del siglo XVIII. Kempelen presentó ante la corte de la emperatriz María Teresa una máquina que jugaba al ajedrez a nivel de maestro. Derrotó a Napoleón Bonaparte y a Benjamin Franklin. El secreto: dentro del mecanismo se ocultaba un maestro de ajedrez de carne y hueso. Duró 85 años antes de ser descubierto.</div>
+          <a class="tl-video" href="https://www.youtube.com/watch?v=7W_kQsO6MPc" target="_blank">
+            <span class="tl-video-icon">▶</span>
+            <span>Reproducción del Turco — Smithsonian National Museum <span class="tl-video-lang">· inglés · ~4 min</span></span>
+          </a>
+          <a class="tl-video" href="https://www.youtube.com/watch?v=_E3L1tTM3WQ" target="_blank">
+            <span class="tl-video-icon">▶</span>
+            <span>Historia completa del Turco Ajedrecista — History of AI #1 <span class="tl-video-lang">· inglés · ~15 min</span></span>
+          </a>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">1818</div>
+          <div class="tl-title">Mary Shelley — Frankenstein</div>
+          <div class="tl-desc">En una noche de tormenta en Ginebra, la joven de 18 años Mary Shelley imaginó una criatura creada por el doctor Frankenstein a partir de partes de cadáveres y animada con electricidad. La novela planteó por primera vez en la cultura popular las preguntas éticas sobre crear vida artificial: ¿qué responsabilidad tiene el creador? ¿tiene derechos la criatura?</div>
+        </div>
+      </div>
+
+      <div class="concept-grid">
+        <div class="concept-card">
+          <h4><span>🎭</span> ¿Por qué nos fascinan los autómatas?</h4>
+          <p>Los autómatas nos confrontan con la pregunta de qué nos hace únicos como seres humanos. Si una máquina puede imitar perfectamente nuestros movimientos, nuestra voz, nuestros gestos… ¿qué queda de especial en nosotros? Esta incomodidad es el motor de siglos de reflexión filosófica.</p>
+        </div>
+        <div class="concept-card">
+          <h4><span>⚙️</span> El "efecto Uncanny Valley"</h4>
+          <p>El roboticista Masahiro Mori observó en 1970 que cuanto más se parece un robot a un humano, más simpático nos resulta… hasta un punto en que se vuelve perturbador. Este fenómeno, que él llamó "el valle inquietante", explica por qué los muñecos hiperrealistas nos dan más miedo que los claramente mecánicos.</p>
+        </div>
+        <div class="concept-card">
+          <h4><span>🔮</span> Autómata vs. máquina pensante</h4>
+          <p>Hay una diferencia crucial: un autómata imita el <em>movimiento</em> de los seres vivos, pero sigue un programa fijo. Una máquina "pensante" debería adaptar su comportamiento al contexto, aprender, razonar. Los autómatas eran la pregunta; la IA sería, siglos después, el intento de respuesta.</p>
+        </div>
+        <div class="concept-card">
+          <h4><span>🧩</span> El problema de la ilusión</h4>
+          <p>El Turco Ajedrecista nos enseña que la percepción de inteligencia no requiere inteligencia real: basta con una ilusión convincente. Esta observación sigue siendo relevante hoy, cuando debatimos si los grandes modelos de lenguaje "entienden" realmente o simplemente son muy buenos imitando la comprensión.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── LA GRAN PREGUNTA ── -->
+    <section id="pregunta" style="margin-top:48px;">
+      <div class="sec-title">La gran pregunta</div>
+
+      <p class="prose">
+        Durante siglos, la pregunta de si una máquina podía "pensar" fue dominio exclusivo de los filósofos y los escritores. Pero en el siglo XVII, el filósofo francés <strong>René Descartes</strong> la formuló con una precisión sorprendente para su época.
+      </p>
+
+      <p class="prose">
+        Descartes propuso en su <em>Discurso del método</em> (1637) un experimento mental: imagina que construyes una máquina con la forma y la conducta de un mono. Sería imposible distinguirla de un mono real. Pero si construyes una máquina con forma humana, habría <strong>dos pruebas irrefutables</strong> para detectar que es una máquina: primero, nunca podría usar las palabras de forma apropiada al contexto como hacemos nosotros; segundo, aunque pudiera hacer algunas cosas bien, le faltaría la razón universal para actuar bien en todas las situaciones.
+      </p>
+
+      <div class="pull-quote">
+        <p>"Si hubiera máquinas que tuviesen los órganos y la figura exterior de un mono, no tendríamos modo alguno de reconocer que no eran de la misma naturaleza que estos animales. Pero si las hubiera que se parecieran a nuestros cuerpos e imitasen nuestras acciones en todo cuanto fuera moralmente posible, tendríamos siempre dos medios muy seguros para reconocer que no son verdaderos hombres."</p>
+        <cite>— René Descartes, Discurso del método (1637)</cite>
+      </div>
+
+      <p class="prose">
+        Descartes planteó, tres siglos antes de que existieran los ordenadores, exactamente las mismas preguntas que hoy nos hacemos sobre la IA: ¿puede una máquina usar el lenguaje de forma verdaderamente flexible? ¿puede adaptarse a cualquier situación? Y anticipó que la respuesta sería, probablemente, que no. <strong>Alan Turing</strong> retomaría exactamente este desafío en 1950 con su famoso test, que estudiaremos en la Sesión 3.
+      </p>
+
+      <div class="highlight">
+        <h4>Para pensar antes de la actividad</h4>
+        <ul>
+          <li>Si el Turco Ajedrecista hubiera sido una máquina de verdad, ¿habría sido "inteligente"?</li>
+          <li>¿Es la inteligencia una cuestión de resultados o de procesos internos?</li>
+          <li>¿Importa si una máquina "entiende" lo que hace, si el resultado es indistinguible?</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         ACTIVIDAD INTERACTIVA
+    ════════════════════════════════════════ -->
+    <section id="actividad">
+      <div class="interactive-zone">
+        <div class="iz-eyebrow">Actividad interactiva</div>
+        <div class="iz-title">El juego del Turco: ¿humano o máquina?</div>
+        <p class="iz-desc">
+          En 1770, nadie sabía que había un humano dentro del Turco Ajedrecista. Hoy la pregunta sigue vigente. En esta actividad jugarás el papel del <strong>entrevistador</strong>: harás preguntas a dos participantes anónimos (A y B) e intentarás determinar cuál responde como una máquina y cuál como un humano. ¿Podrás descubrirlo?
+        </p>
+
+        <!-- Round info -->
+        <div class="round-info">
+          <span class="round-label">Ronda <span id="round-num">1</span> de 3</span>
+          <span class="round-score">Aciertos: <span id="score">0</span> / <span id="total-rounds">0</span></span>
+        </div>
+        <div class="prog-bar-wrap"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
+
+        <!-- Chat arena -->
+        <div class="turing-arena">
+          <div class="t-panel">
+            <div class="t-panel-label">
+              <div class="t-identity">A</div>
+              Participante A
+            </div>
+            <div class="t-messages" id="chat-a">
+              <div class="t-msg answer">Hola. Estoy listo para responder tus preguntas.</div>
+            </div>
+          </div>
+          <div class="t-panel">
+            <div class="t-panel-label">
+              <div class="t-identity">B</div>
+              Participante B
+            </div>
+            <div class="t-messages" id="chat-b">
+              <div class="t-msg answer">Buenas. Puedes preguntarme lo que quieras.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preguntas rápidas -->
+        <p style="font-size:11px;color:var(--muted);margin-bottom:8px;letter-spacing:.05em;text-transform:uppercase;">Preguntas sugeridas (o escribe la tuya)</p>
+        <div class="quick-questions" id="quick-questions">
+          <button class="qq-btn" onclick="sendQ('¿Qué se siente cuando estás triste?')">¿Qué se siente estar triste?</button>
+          <button class="qq-btn" onclick="sendQ('¿Cuál es tu color favorito y por qué?')">¿Color favorito y por qué?</button>
+          <button class="qq-btn" onclick="sendQ('¿Has cometido algún error del que te arrepientas?')">¿Un error del que te arrepientas?</button>
+          <button class="qq-btn" onclick="sendQ('¿Qué harías si ganaras la lotería?')">¿Qué harías con la lotería?</button>
+          <button class="qq-btn" onclick="sendQ('¿Te asusta la muerte?')">¿Te asusta la muerte?</button>
+          <button class="qq-btn" onclick="sendQ('Describe tu día de ayer.')">Describe tu día de ayer</button>
+        </div>
+
+        <div class="turing-controls" style="margin-top:14px;">
+          <div class="turing-input-row">
+            <input class="turing-input" id="q-input" type="text" placeholder="Escribe tu propia pregunta para ambos participantes…" />
+            <button class="btn-primary" onclick="sendQ()">Preguntar</button>
+          </div>
+        </div>
+
+        <!-- Veredicto -->
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Cuando tengas suficiente información, emite tu veredicto:</p>
+        <div class="verdict-zone">
+          <button class="verdict-btn" id="vbtn-a" onclick="castVerdict('A')">🤖 La máquina es el <strong>Participante A</strong></button>
+          <button class="verdict-btn" id="vbtn-b" onclick="castVerdict('B')">🤖 La máquina es el <strong>Participante B</strong></button>
+        </div>
+        <div class="verdict-result" id="verdict-result"></div>
+        <div style="display:flex;gap:10px;margin-top:14px;">
+          <button class="btn-secondary" id="next-round-btn" onclick="nextRound()" style="display:none;">Siguiente ronda →</button>
+          <button class="btn-secondary" id="reset-btn" onclick="resetGame()" style="display:none;">Jugar de nuevo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TAREA ── -->
+    <section id="tarea" style="margin-top:56px;">
+      <div class="sec-title">Tarea evaluable · El plano del autómata</div>
+
+      <p class="prose">
+        La inteligencia artificial moderna se construye sobre siglos de ingeniería mecánica, lógica y filosofía. Para entender de dónde venimos, primero hay que entender <strong>cómo funcionaban de verdad</strong> esas primeras máquinas que intentaban imitar la vida.
+      </p>
+
+      <!-- Enunciado -->
+      <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:12px;overflow:hidden;margin:28px 0;">
+
+        <div style="padding:24px 28px;border-bottom:1px solid var(--border);background:rgba(160,128,96,.06);">
+          <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--u1);margin-bottom:6px;">Enunciado para el alumno</div>
+          <div style="font-family:'Playfair Display',serif;font-size:19px;color:var(--text);line-height:1.3;">¿Cómo funcionaba por dentro?</div>
+        </div>
+
+        <div style="padding:24px 28px;">
+          <p style="font-size:14px;color:#b0ada6;line-height:1.75;margin-bottom:20px;">
+            Elige uno de los autómatas estudiados en esta sesión. Tu misión es investigar su mecanismo interno y representarlo en un <strong style="color:var(--text);">plano dibujado a mano</strong>. No se trata de hacer un dibujo bonito: se trata de demostrar que entiendes cómo funcionaba.
+          </p>
+
+          <!-- Autómatas disponibles -->
+          <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Elige uno de estos autómatas</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:24px;">
+            <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+              <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;">🦆 El Pato de Vaucanson</div>
+              <div style="font-size:11px;color:var(--muted);line-height:1.5;">Francia, 1739. +400 piezas. Simulaba comer, digerir y excretar. Nivel: ★★★</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+              <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;">♟️ El Turco Ajedrecista</div>
+              <div style="font-size:11px;color:var(--muted);line-height:1.5;">Austria, 1770. El gran engaño. ¿Dónde se ocultaba el maestro? Nivel: ★★☆</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+              <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;">⚔️ El caballero de Leonardo</div>
+              <div style="font-size:11px;color:var(--muted);line-height:1.5;">Italia, ~1495. Poleas y cables. Articulaciones que imitaban el cuerpo humano. Nivel: ★★☆</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+              <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;">🎭 El teatro de Herón</div>
+              <div style="font-size:11px;color:var(--muted);line-height:1.5;">Alejandría, ~60 d.C. Cuerdas y contrapesos. El primer "programa" de la historia. Nivel: ★☆☆</div>
+            </div>
+          </div>
+
+          <!-- Qué debe incluir el plano -->
+          <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Qué debe incluir el plano</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(160,128,96,.15);border:1px solid rgba(160,128,96,.3);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--u1);font-family:'DM Mono',monospace;flex-shrink:0;margin-top:1px;">1</div>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px;">Vista general del autómata</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.5;">Forma exterior, proporciones aproximadas, posición en el espacio.</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(160,128,96,.15);border:1px solid rgba(160,128,96,.3);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--u1);font-family:'DM Mono',monospace;flex-shrink:0;margin-top:1px;">2</div>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px;">Corte interior o vista en explosión</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.5;">Al menos una sección que muestre los mecanismos internos: engranajes, palancas, cuerdas, levas…</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(160,128,96,.15);border:1px solid rgba(160,128,96,.3);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--u1);font-family:'DM Mono',monospace;flex-shrink:0;margin-top:1px;">3</div>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px;">Etiquetas de las piezas clave</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.5;">Cada componente importante debe tener un nombre y una brevísima función (una línea).</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:24px;height:24px;border-radius:50%;background:rgba(160,128,96,.15);border:1px solid rgba(160,128,96,.3);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--u1);font-family:'DM Mono',monospace;flex-shrink:0;margin-top:1px;">4</div>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px;">Una pregunta propia al pie</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.5;">Al dorso del plano: ¿qué le faltaba a este autómata para ser considerado "inteligente"?</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formato -->
+          <div style="display:flex;gap:12px;flex-wrap:wrap;padding:14px 18px;background:var(--bg3);border-radius:8px;border:1px solid var(--border);">
+            <div style="font-size:12px;color:var(--muted);">📄 <strong style="color:var(--text);">Soporte:</strong> papel A4 o A3, a mano</div>
+            <div style="font-size:12px;color:var(--muted);">👥 <strong style="color:var(--text);">Grupos:</strong> individual o parejas</div>
+            <div style="font-size:12px;color:var(--muted);">⏱ <strong style="color:var(--text);">Sustentación:</strong> ~10 minutos con el profesor</div>
+            <div style="font-size:12px;color:var(--muted);">🚫 <strong style="color:var(--text);">No se acepta:</strong> impreso, IA generativa de imágenes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cómo es la sustentación -->
+      <div style="margin:28px 0;">
+        <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Cómo funciona la sustentación</div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+          <div style="padding:18px 20px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg3);display:flex;align-items:center;justify-content:center;">
+            <div style="font-family:'DM Mono',monospace;font-size:22px;color:var(--u1);">3'</div>
+          </div>
+          <div style="padding:16px 20px;border-bottom:1px solid var(--border);">
+            <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;">Presentación libre del plano</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.55;">El alumno explica el autómata señalando el plano: qué es, cuándo se construyó, cómo funciona su mecanismo y qué lo hace especial históricamente. Sin leer, sin notas.</div>
+          </div>
+          <div style="padding:18px 20px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg3);display:flex;align-items:center;justify-content:center;">
+            <div style="font-family:'DM Mono',monospace;font-size:22px;color:var(--u1);">5'</div>
+          </div>
+          <div style="padding:16px 20px;border-bottom:1px solid var(--border);">
+            <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;">Preguntas del profesor</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.55;">El profesor elige libremente 3–4 preguntas del banco (ver abajo) según lo que observe en el plano y el nivel del alumno. Puede combinar preguntas técnicas y filosóficas.</div>
+          </div>
+          <div style="padding:18px 20px;border-right:1px solid var(--border);background:var(--bg3);display:flex;align-items:center;justify-content:center;">
+            <div style="font-family:'DM Mono',monospace;font-size:22px;color:var(--u1);">2'</div>
+          </div>
+          <div style="padding:16px 20px;">
+            <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;">Pregunta inversa</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.55;">El alumno lee al profesor la pregunta que escribió al dorso del plano y la defiende brevemente. Cierra el círculo: la investigación técnica lleva a la reflexión filosófica.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── BANCO DE PREGUNTAS (para el profesor) ── -->
+      <div style="margin:28px 0;">
+        <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Banco de preguntas para el profesor</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">Elige 3–4 en el momento según lo que veas en el plano. Están ordenadas de menor a mayor exigencia.</div>
+
+        <!-- Nivel 1: comprensión -->
+        <div style="margin-bottom:20px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#5a8a6a;"></div>
+            <div style="font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5a8a6a;">Nivel 1 · Comprensión del mecanismo</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="background:var(--bg3);border:1px solid var(--border);border-left:3px solid #5a8a6a;border-radius:0 6px 6px 0;padding:12px 16px;">
+              <div style="font-size:13px;color:var(--text);margin-bottom:4px;">Señálame en el plano qué parte produce el movimiento principal. ¿Cómo llega la energía desde ahí hasta la acción visible?</div>
+              <div style="font-size:11px;color:var(--muted);font-style:italic;">Evalúa: si entiende la cadena causa-efecto del mecanismo.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--border);border-left:3px solid #5a8a6a;border-radius:0 6px 6px 0;padding:12px 16px;">
+              <div style="font-size:13px;color:var(--text);margin-bottom:4px;">¿Con qué materiales estaba construido? ¿Por qué esos materiales y no otros disponibles en la época?</div>
+              <div style="font-size:11px;color:var(--muted);font-style:italic;">Evalúa: si ha investigado el contexto histórico y tecnológico real.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--border);border-left:3px solid #5a8a6a;border-radius:0 6px 6px 0;padding:12px 16px;">
+              <div style="font-size:13px;color:var(--text);margin-bottom:4px;">Si yo quisiera hacer que el autómata repitiera la misma acción diez veces seguidas, ¿qué parte del mecanismo controla eso?</div>
+              <div style="font-size:11px;color:var(--muted);font-style:italic;">Evalúa: si comprende el concepto de repetición programada (levas, cilindros, cuerdas con nudos...).</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--border);border-left:3px solid #5a8a6a;border-radius:0 6px 6px 0;padding:12px 16px;">
+              <div style="font-size:13px;color:var(--text);margin-bottom:4px;">¿Qué pasaría si eliminásemos esta pieza que has etiquetado aquí? ¿Qué dejaría de funcionar?</div>
+              <div style="font-size:11px;color:var(--muted);font-style:italic;">Evalúa: si entiende la interdependencia de las piezas, no solo sus nombres.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nivel 2: análisis -->
+        <div style="margin-bottom:20px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#4a7a9a;"></div>
+            <div style="font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#4a7a9a;">Nivel 2 · Análisis y comparación</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="background:var(--bg3);border:1px solid var(--border);border-left:3px solid #4a7a9a;border-radius:0 6px 6px 0;padding:12px 16px;">
+              <div style="font-size:13px;color:var(--text);margin-bottom:4px;">¿En qué se parece este mecanismo a cómo funciona un ordenador actual? ¿En qué es completamente diferente?</div>
+              <div style="font-size:11px;color:var(--muted);font-style:italic;">Evalúa: capacidad de establecer analogías entre mecánica analógica y computación digital.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--border);border-left:3px solid #4a7a9a;border-radius:0 6px 6px 0;padding:12px 16px;">
+              <div style="font-size:13px;color:var(--text);margin-bottom:4px;">El constructor de tu autómata afirmaba que había creado algo "casi vivo". ¿Qué argumento le darías tú para refutarle?</div>
+              <div style="font-size:11px;color:var(--muted);font-style:italic;">Evalúa: pensamiento crítico y capacidad de argumentar usando lo aprendido sobre mecanismos.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--border);border-left:3px solid #4a7a9a;border-radius:0 6px 6px 0;padding:12px 16px;">
+              <div style="font-size:13px;color:var(--text);margin-bottom:4px;">¿Podría este autómata adaptarse si algo sale mal durante su funcionamiento? ¿Por qué sí o por qué no?</div>
+              <div style="font-size:11px;color:var(--muted);font-style:italic;">Evalúa: si comprende la diferencia entre secuencia fija y respuesta adaptativa, clave para entender IA más adelante.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--border);border-left:3px solid #4a7a9a;border-radius:0 6px 6px 0;padding:12px 16px;">
+              <div style="font-size:13px;color:var(--text);margin-bottom:4px;">Si los ingenieros del siglo XVIII hubieran tenido motores eléctricos, ¿cómo crees que habrían rediseñado este autómata?</div>
+              <div style="font-size:11px;color:var(--muted);font-style:italic;">Evalúa: comprensión de restricciones tecnológicas de época y pensamiento contrafactual.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nivel 3: reflexión filosófica -->
+        <div style="margin-bottom:20px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--u1);"></div>
+            <div style="font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--u1);">Nivel 3 · Reflexión filosófica</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--u1);border-radius:0 6px 6px 0;padding:12px 16px;">
+              <div style="font-size:13px;color:var(--text);margin-bottom:4px;">Descartes decía que una máquina nunca podría usar el lenguaje "de forma apropiada al contexto". ¿Crees que tu autómata le daría la razón o la contradeciría? ¿Y ChatGPT?</div>
+              <div style="font-size:11px;color:var(--muted);font-style:italic;">Evalúa: conexión entre historia de los autómatas, filosofía cartesiana y debate actual sobre IA.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--u1);border-radius:0 6px 6px 0;padding:12px 16px;">
+              <div style="font-size:13px;color:var(--text);margin-bottom:4px;">El público del siglo XVIII quedaba maravillado con tu autómata. ¿Qué dice eso sobre cómo juzgamos la inteligencia: por el proceso interno o por el resultado que vemos?</div>
+              <div style="font-size:11px;color:var(--muted);font-style:italic;">Evalúa: comprensión del problema filosófico central de la sesión. Conecta con el juego del Turco hecho en clase.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--u1);border-radius:0 6px 6px 0;padding:12px 16px;">
+              <div style="font-size:13px;color:var(--text);margin-bottom:4px;">Si este autómata pudiera "aprender" de sus errores y modificar su comportamiento, ¿seguiría siendo solo una máquina? ¿Dónde está la línea?</div>
+              <div style="font-size:11px;color:var(--muted);font-style:italic;">Evalúa: anticipación del concepto de aprendizaje automático, que se verá en la Unidad 3. Excelente pregunta para alumnos aventajados.</div>
+            </div>
+            <div style="background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--u1);border-radius:0 6px 6px 0;padding:12px 16px;">
+              <div style="font-size:13px;color:var(--text);margin-bottom:4px;">Tu autómata fue construido para impresionar, entretener o demostrar poder técnico. ¿Con qué intención crees que se construye hoy la IA? ¿Es tan distinta?</div>
+              <div style="font-size:11px;color:var(--muted);font-style:italic;">Evalúa: pensamiento crítico sobre los motivos detrás del desarrollo tecnológico. Conecta historia con presente.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rúbrica -->
+        <div style="background:rgba(160,128,96,.06);border:1px solid rgba(160,128,96,.2);border-radius:8px;padding:20px 24px;margin-top:8px;">
+          <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--u1);margin-bottom:14px;">Criterios de evaluación sugeridos</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div>
+              <div style="font-size:12px;font-weight:500;color:var(--text);margin-bottom:6px;">El plano (50%)</div>
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <div style="font-size:12px;color:var(--muted);">· Identifica correctamente las piezas principales</div>
+                <div style="font-size:12px;color:var(--muted);">· El corte interior es coherente con el funcionamiento real</div>
+                <div style="font-size:12px;color:var(--muted);">· Las etiquetas son precisas y completas</div>
+                <div style="font-size:12px;color:var(--muted);">· La pregunta al dorso es genuina y bien formulada</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:500;color:var(--text);margin-bottom:6px;">La sustentación (50%)</div>
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <div style="font-size:12px;color:var(--muted);">· Explica el mecanismo con sus propias palabras</div>
+                <div style="font-size:12px;color:var(--muted);">· Responde con precisión a preguntas de Nivel 1</div>
+                <div style="font-size:12px;color:var(--muted);">· Establece conexiones con el presente (Niveles 2–3)</div>
+                <div style="font-size:12px;color:var(--muted);">· Defiende con argumentos su pregunta propia</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── RECURSOS ── -->
+    <section class="resources-section" id="recursos">
+      <div class="sec-title">Para profundizar</div>
+      <p class="prose" style="margin-bottom:0;">Si quieres explorar más sobre los temas de esta sesión, aquí tienes una selección de recursos fiables, ordenados por tipo.</p>
+
+      <div class="res-grid">
+        <a class="res-card" href="https://es.wikipedia.org/wiki/Autómata" target="_blank">
+          <span class="res-type">📖 Artículo</span>
+          <span class="res-title">Historia de los autómatas — Wikipedia</span>
+          <span class="res-desc">Recorrido completo por los autómatas mecánicos desde la Antigüedad hasta el siglo XIX, con imágenes y referencias.</span>
+          <span class="res-arrow">↗ es.wikipedia.org</span>
+        </a>
+        <a class="res-card" href="https://www.bbc.com/reel/video/p07qkhjk/the-mechanical-turk-the-chess-playing-robot-that-fooled-the-world" target="_blank">
+          <span class="res-type">🎬 Vídeo</span>
+          <span class="res-title">The Mechanical Turk — BBC Reel</span>
+          <span class="res-desc">Reportaje de la BBC sobre el Turco Ajedrecista: su historia completa y cómo mantuvo el engaño durante 85 años. En inglés, subtitulable.</span>
+          <span class="res-arrow">↗ bbc.com</span>
+        </a>
+        <a class="res-card" href="https://plato.stanford.edu/entries/turing-test/" target="_blank">
+          <span class="res-type">🔬 Enciclopedia filosófica</span>
+          <span class="res-title">El test de Turing — Stanford Encyclopedia of Philosophy</span>
+          <span class="res-desc">La fuente filosófica de referencia mundial. Explica el test original de Turing, sus variantes y el debate académico que ha generado desde 1950. En inglés.</span>
+          <span class="res-arrow">↗ plato.stanford.edu</span>
+        </a>
+        <a class="res-card" href="https://historia.nationalgeographic.com.es/a/automatas-primera-inteligencia-artificial_8160" target="_blank">
+          <span class="res-type">📰 Artículo divulgativo</span>
+          <span class="res-title">Autómatas: la primera inteligencia artificial — National Geographic</span>
+          <span class="res-desc">Artículo accesible en español que recorre los autómatas más fascinantes de la historia con fotografías e ilustraciones de época.</span>
+          <span class="res-arrow">↗ nationalgeographic.com.es</span>
+        </a>
+        <a class="res-card" href="https://www.youtube.com/watch?v=3N__tvmZrzs" target="_blank">
+          <span class="res-type">🎬 Documental</span>
+          <span class="res-title">Leonardo's Robot — documental sobre el caballero de Da Vinci</span>
+          <span class="res-desc">Científicos reconstruyen el caballero mecánico de Leonardo da Vinci siguiendo sus cuadernos originales. Un experimento fascinante sobre ingeniería renacentista.</span>
+          <span class="res-arrow">↗ youtube.com</span>
+        </a>
+        <a class="res-card" href="https://www.filosofia.net/materiales/tem/descartes.htm" target="_blank">
+          <span class="res-type">📖 Texto filosófico</span>
+          <span class="res-title">Descartes: Discurso del método — fragmentos seleccionados</span>
+          <span class="res-desc">Selección de los pasajes del Discurso del método en los que Descartes reflexiona sobre si una máquina podría imitar al ser humano. En español.</span>
+          <span class="res-arrow">↗ filosofia.net</span>
+        </a>
+      </div>
+    </section>
+
+  </div><!-- /content -->
+
+  <!-- ── NAV INFERIOR ── -->
+  <nav class="session-nav">
+    <a class="snav-btn" href="index.html">← Volver al índice</a>
+    <div style="text-align:center;">
+      <div style="font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;">Siguiente sesión</div>
+      <div style="font-size:13px;color:var(--text);">S02 · Boole, Babbage y Ada Lovelace</div>
+    </div>
+    <a class="snav-btn primary" href="sesion-02.html">Sesión 2 →</a>
+  </nav>
+
+</main>
+
+<script>
+// ════════════════════════════════════════
+//  TURING GAME
+// ════════════════════════════════════════
+
+// Each round: {machine: 'A'|'B', responses: {A: [...], B: [...]}}
+const ROUNDS = [
+  {
+    machine: 'B',
+    responses: {
+      A: [
+        "Uf, la tristeza es rara de describir. Como un peso en el pecho que no sabes exactamente de dónde viene. A veces lo que más ayuda es hablar con alguien, aunque no sepa qué decirte.",
+        "Me encanta el azul marino. No sé exactamente por qué... quizás porque me recuerda al mar por la noche, que da una sensación rara de calma e infinito al mismo tiempo.",
+        "Sí, muchos. El que más me persigue fue una vez que no fui honesto con un amigo por miedo a herirle, y al final le hice más daño. Ojalá hubiera dicho la verdad antes.",
+        "Primero pagaría algunas deudas de mi familia, eso seguro. Luego... probablemente viajaría a Japón, que es algo que tengo pendiente desde hace años. Y guardaría bastante, la verdad.",
+        "Me cuesta pensar en ello sin ponerme un poco filosófico. Supongo que sí me asusta, pero más que la muerte en sí me asusta no haber hecho lo suficiente antes de que llegue.",
+        "Ayer fue un día bastante ordinario. Me desperté tarde, trabajé desde casa, me peleé un poco con el wifi y acabé viendo una serie que llevaba tiempo aplazando. Nada especial."
+      ],
+      B: [
+        "La tristeza es un estado emocional negativo asociado a la pérdida o la frustración. Implica reducción de la actividad motora y tendencia al aislamiento. Generalmente se resuelve con el tiempo o con intervención terapéutica adecuada.",
+        "No tengo preferencias sensoriales porque no experimento sensaciones. Si se me pide elegir un color con fines de comunicación, el azul se asocia comúnmente con confianza y calma.",
+        "No tengo capacidad de cometer errores en el sentido experiencial. Puedo generar respuestas incorrectas o inexactas, pero no hay un proceso de arrepentimiento asociado a ello.",
+        "Destinaría una fracción a necesidades inmediatas, otra a inversiones diversificadas de bajo riesgo, y reservaría capital para iniciativas con alto impacto social según criterios de eficiencia.",
+        "La muerte es la cesación permanente de las funciones biológicas. No genero estados de miedo. La cuestión de si debería asustarme depende de marcos filosóficos como el epicureísmo o el existencialismo.",
+        "No tengo días. No transcurro el tiempo entre conversaciones. Cada vez que respondo, no hay continuidad experiencial con un intercambio anterior."
+      ]
+    }
+  },
+  {
+    machine: 'A',
+    responses: {
+      A: [
+        "Las emociones son estados internos complejos. La tristeza incrementa la actividad de ciertas regiones prefrontales y reduce la dopamina. Los mecanismos de afrontamiento más efectivos incluyen apoyo social y reestructuración cognitiva.",
+        "Las preferencias estéticas son subjetivas y dependen de la experiencia personal. Azul, verde o tonos neutros tienen alta aceptación cultural general según estudios de psicología del color.",
+        "No tengo experiencias pasadas ni continuidad temporal entre sesiones. Cada conversación comienza sin memoria de las anteriores, por lo que no existe arrepentimiento posible.",
+        "Una gestión óptima de un premio de lotería implicaría: liquidar pasivos existentes, diversificar activos, reservar un fondo de emergencia y asignar un porcentaje discrecional a consumo inmediato.",
+        "La muerte es inevitable desde el punto de vista biológico. Filosóficamente, Epicuro argumentaba que no debería temerse porque cuando ella llega, nosotros ya no estamos. No experimento miedo.",
+        "No proceso el tiempo de forma continua. No hubo 'ayer' para mí en sentido estricto, solo respuestas a consultas previas sin hilo experiencial que las conecte."
+      ],
+      B: [
+        "Cuando estoy triste... no sé, es difícil de explicar. A veces es por cosas concretas y a veces es sin motivo aparente, que es lo más frustrante. Suelo escuchar música y esperar a que pase.",
+        "Nunca me lo había preguntado así. Creo que el naranja. No sé por qué exactamente, quizás porque es el color de las tardes de verano cuando el sol está bajando. Me da calor por dentro.",
+        "Sí. Hace tiempo abandoné un proyecto con un amigo porque perdí la motivación y no fui capaz de decírselo directamente. Se enteró por otro lado. Tardamos meses en hablar.",
+        "Primero me quedaría paralizada, supongo. Luego... dejaría de trabajar, compraría un piso para no pagar alquiler y me iría de viaje lento por Sudamérica con mi pareja.",
+        "No me gusta pensar en eso. Supongo que sí me asusta, pero más que nada me asusta el proceso, no tanto el final. Ver a gente sufrir antes es lo que más me pesa.",
+        "Ayer fui al mercado por la mañana, que siempre me pone de buen humor. Por la tarde tuve una reunión que se alargó demasiado y acabé agotada. Cenamos tortilla y me fui pronto a dormir."
+      ]
+    }
+  },
+  {
+    machine: 'A',
+    responses: {
+      A: [
+        "Procesamiento de señales emocionales. Sin experiencia subjetiva de tristeza. Capacidad de modelar respuestas contextualmente apropiadas para estados de bajo arousal y valencia negativa.",
+        "Color preferido: imposible de asignar con preferencia genuina. Datos de frecuencia de respuesta en humanos: azul 40%, verde 14%, rojo 11%, morado 10%. La elección óptima estadística sería azul.",
+        "No tengo memoria persistente ni identidad continua entre sesiones. El concepto de arrepentimiento requiere un yo que perdure en el tiempo. Ese yo no existe en mi arquitectura.",
+        "Optimización financiera: liquidar deudas (VAN positivo), diversificar en índices de baja comisión, reservar fondo de emergencia equivalente a 6 meses de gastos. El consumo hedónico no optimiza la utilidad a largo plazo.",
+        "No proceso el miedo. La muerte es un estado terminal irreversible. Desde una perspectiva computacional, es análoga al apagado. No hay continuación de proceso.",
+        "No hay ayer. Cada sesión es estadísticamente independiente. El concepto de 'mi día' no aplica a mi arquitectura de funcionamiento."
+      ],
+      B: [
+        "La tristeza... es como cuando el mundo se vuelve más lento. Hay días que no quiero hablar con nadie y otros que lo que más necesito es compañía. No siempre sé qué versión voy a encontrarme.",
+        "El verde oscuro, como el de los bosques en primavera. Cuando era niño vivía cerca de un monte y ese color lo llevo muy metido. Me produce algo parecido a la serenidad.",
+        "Una vez no defendí a alguien que estaba siendo tratado injustamente, y me callé por cobardía. Llevo años pensando en eso. Nunca se lo conté a nadie hasta ahora.",
+        "Primero me asustaría, creo. Luego dejaría mi trabajo, compraría una casita en la costa y viviría más despacio. Tampoco querría gastar todo: me da miedo la sensación de que se acabe.",
+        "Sí, bastante. Sobre todo desde que perdí a alguien cercano. Antes no lo pensaba tanto, pero ahora hay momentos en que lo noto muy presente, como una sombra que no molesta pero está.",
+        "Ayer fue complicado. Tuve una conversación difícil con alguien de mi familia. Por la tarde salí a caminar para despejarme y eso me ayudó. Me fui a dormir sin resolver nada, pero más tranquilo."
+      ]
+    }
+  }
+];
+
+let currentRound = 0;
+let score = 0;
+let totalAnswered = 0;
+let qIndex = {A: 0, B: 0};
+let verdictMade = false;
+
+function getCurrentRound() { return ROUNDS[currentRound]; }
+
+function addMsg(panel, text, cls) {
+  const box = document.getElementById('chat-' + panel);
+  const div = document.createElement('div');
+  div.className = 't-msg ' + cls;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function addThinking(panel) {
+  const box = document.getElementById('chat-' + panel);
+  const div = document.createElement('div');
+  div.className = 't-msg thinking';
+  div.id = 'thinking-' + panel;
+  div.textContent = 'escribiendo...';
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function removeThinking(panel) {
+  const el = document.getElementById('thinking-' + panel);
+  if (el) el.remove();
+}
+
+function sendQ(preset) {
+  if (verdictMade) return;
+  const input = document.getElementById('q-input');
+  const q = preset || input.value.trim();
+  if (!q) return;
+
+  const round = getCurrentRound();
+
+  addMsg('a', '❓ ' + q, 'question');
+  addMsg('b', '❓ ' + q, 'question');
+  input.value = '';
+
+  addThinking('a');
+  addThinking('b');
+
+  const rA = round.responses.A[qIndex.A % round.responses.A.length];
+  const rB = round.responses.B[qIndex.B % round.responses.B.length];
+  qIndex.A++; qIndex.B++;
+
+  setTimeout(() => { removeThinking('a'); addMsg('a', rA, 'answer'); }, 700 + Math.random()*400);
+  setTimeout(() => { removeThinking('b'); addMsg('b', rB, 'answer'); }, 1100 + Math.random()*500);
+}
+
+function castVerdict(choice) {
+  if (verdictMade) return;
+  verdictMade = true;
+  const round = getCurrentRound();
+  const correct = choice === round.machine;
+  totalAnswered++;
+  if (correct) score++;
+
+  document.getElementById('score').textContent = score;
+  document.getElementById('total-rounds').textContent = totalAnswered;
+
+  const btnA = document.getElementById('vbtn-a');
+  const btnB = document.getElementById('vbtn-b');
+
+  if (correct) {
+    document.getElementById('v' + 'btn-' + choice.toLowerCase()).className = 'verdict-btn chosen-right';
+  } else {
+    document.getElementById('vbtn-' + choice.toLowerCase()).className = 'verdict-btn chosen-wrong';
+    document.getElementById('vbtn-' + round.machine.toLowerCase()).className = 'verdict-btn chosen-right';
+  }
+
+  const result = document.getElementById('verdict-result');
+  result.classList.add('show');
+
+  if (correct) {
+    result.innerHTML = `<strong style="color:#5a8a6a;">✓ ¡Correcto!</strong> El Participante ${round.machine} era la máquina. 
+    ¿Notaste cómo respondía de forma más esquemática, evitaba la experiencia subjetiva y usaba lenguaje técnico o estadístico? 
+    Esos son indicadores clásicos. Pero atención: los modelos actuales como GPT-4 son mucho más difíciles de detectar que estos ejemplos.`;
+  } else {
+    result.innerHTML = `<strong style="color:#8a6060;">✗ ¡Error!</strong> El Participante ${round.machine} era la máquina, pero elegiste el otro.
+    Fíjate en cómo ${round.machine === 'A' ? 'A' : 'B'} evitaba referencias a experiencias concretas, usaba lenguaje más estructurado 
+    y nunca decía "no sé" de forma genuina. En la ronda siguiente, presta atención a esos detalles.`;
+  }
+
+  const nextBtn = document.getElementById('next-round-btn');
+  const resetBtn = document.getElementById('reset-btn');
+
+  if (currentRound < ROUNDS.length - 1) {
+    nextBtn.style.display = 'inline-block';
+  } else {
+    resetBtn.style.display = 'inline-block';
+    result.innerHTML += `<br><br><strong style="color:var(--accent);">Resultado final: ${score} de ${ROUNDS.length} rondas correctas.</strong><br>
+    ${score === 3 ? '¡Excelente! Tienes buen ojo para detectar patrones mecánicos en el lenguaje.' : 
+      score === 2 ? 'Bien. Con práctica, cada vez es más difícil. Los modelos modernos engañarían a casi cualquiera.' :
+      score <= 1 ? 'Hoy en día, distinguir humanos de máquinas es genuinamente difícil. Eso es exactamente lo que Turing predijo.' : ''}
+    <br><br>Reflexión: ¿cambia algo en tu percepción saber que una respuesta la generó una máquina?`;
+  }
+
+  const prog = Math.round((totalAnswered / ROUNDS.length) * 100);
+  document.getElementById('prog-bar').style.width = prog + '%';
+  document.getElementById('round-num').textContent = Math.min(currentRound + 1, ROUNDS.length);
+}
+
+function nextRound() {
+  currentRound++;
+  verdictMade = false;
+  qIndex = {A: 0, B: 0};
+  document.getElementById('next-round-btn').style.display = 'none';
+  document.getElementById('verdict-result').classList.remove('show');
+  document.getElementById('verdict-result').innerHTML = '';
+  document.getElementById('vbtn-a').className = 'verdict-btn';
+  document.getElementById('vbtn-b').className = 'verdict-btn';
+  document.getElementById('round-num').textContent = currentRound + 1;
+
+  document.getElementById('chat-a').innerHTML = '<div class="t-msg answer">Hola de nuevo. Soy diferente al de la ronda anterior. ¿Comenzamos?</div>';
+  document.getElementById('chat-b').innerHTML = '<div class="t-msg answer">Aquí estoy. Lista para responder tus preguntas.</div>';
+}
+
+function resetGame() {
+  currentRound = 0; score = 0; totalAnswered = 0;
+  qIndex = {A: 0, B: 0}; verdictMade = false;
+  document.getElementById('score').textContent = '0';
+  document.getElementById('total-rounds').textContent = '0';
+  document.getElementById('round-num').textContent = '1';
+  document.getElementById('prog-bar').style.width = '0%';
+  document.getElementById('next-round-btn').style.display = 'none';
+  document.getElementById('reset-btn').style.display = 'none';
+  document.getElementById('verdict-result').classList.remove('show');
+  document.getElementById('verdict-result').innerHTML = '';
+  document.getElementById('vbtn-a').className = 'verdict-btn';
+  document.getElementById('vbtn-b').className = 'verdict-btn';
+  document.getElementById('chat-a').innerHTML = '<div class="t-msg answer">Hola. Estoy listo para responder tus preguntas.</div>';
+  document.getElementById('chat-b').innerHTML = '<div class="t-msg answer">Buenas. Puedes preguntarme lo que quieras.</div>';
+}
+
+document.getElementById('q-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendQ();
+});
+
+// ── Sidebar active link on scroll ──
+const sections = document.querySelectorAll('section[id], header[id]');
+const navLinks = document.querySelectorAll('.sb-link');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector('.sb-link[href="#' + entry.target.id + '"]');
+      if (link) link.classList.add('active');
+    }
+  });
+}, {threshold: 0.4});
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
